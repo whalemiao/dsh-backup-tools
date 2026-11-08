@@ -274,6 +274,73 @@ Invoke-RestMethod -Uri 'https://api.github.com/user' `
 
 **如果最近备份是很久以前，说明链路上某一环断了。**
 
+## 杀毒软件可能误报（360 / Defender）
+
+**这个工具的行为组合，在杀软眼里非常像「信息窃取木马」。** 被报毒是常见的，不是你的环境有问题。
+
+### 为什么像木马
+
+| 行为 | 正常用途 | 木马也这么干 |
+| --- | --- | --- |
+| 读 `.credentials.yaml` | 备份凭据以便还原 | 窃取凭据 |
+| 打包成 `tar.gz` | 压缩备份 | 打包外传 |
+| 上传到 GitHub Release | 云端备份 | 外传数据 |
+| **隐藏窗口运行** | 不打扰用户 | 隐藏痕迹 |
+| **开机 / 登录自动启动** | 自动备份 | 持久化 |
+
+**五个特征全中。** 启发式引擎不看意图，只看这个组合。
+
+### 本仓库已经做的缓解
+
+**计划任务不再使用 `-WindowStyle Hidden`**（旧版本有）：
+
+```text
+-NoProfile -ExecutionPolicy Bypass -File "...\dsh-backup.ps1" pack
+```
+
+代价是每天 03:30 会闪一个黑窗口（约 0.2 秒），换来少一个高危特征。
+
+### 如果还是被报，建议这样做
+
+**① 加信任区（最有效）**
+
+```text
+360 安全卫士 → 木马查杀 → 信任区 → 添加目录：
+  D:\Backup\Documents\deepseek-harness\dsh-backup-tools
+  D:\Backup\dsh-backups
+
+360 安全卫士 → 优化加速 → 启动项 → 计划任务：
+  DSH-AutoBackup-*  → 改为「允许」
+```
+
+**② 可选：不备份凭据**
+
+如果接受"还原后重新登录 DSH"，可以把 `.credentials.yaml` 从备份范围里去掉 —— 「读取凭据」这个高危行为直接消失：
+
+```powershell
+$items = @('profiles', 'sessions', 'storages')   # 去掉 .credentials.yaml
+```
+
+### 不建议的做法
+
+| 做法 | 为什么不建议 |
+| --- | --- |
+| 自签名证书给脚本签名 | 只是为了绕过启发式，等于自己给自己发身份证，没有实际安全收益 |
+| PS2EXE 等工具打包成 exe | 报毒率更高，而且调试变难 |
+| 关掉实时防护 | 为了一个备份工具关杀软，风险远大于收益 |
+
+### 怎么确认它没被真的拦住
+
+```powershell
+# 任务上次结果：0 = 成功
+Get-ScheduledTaskInfo -TaskName 'DSH-AutoBackup-Core'
+
+# 最近一次备份时间
+.\dsh-backup.ps1 list
+```
+
+**如果日志里连续几天没有新的「开始 core 备份」，才需要怀疑被拦了。**
+
 ## 还原
 
 ```powershell

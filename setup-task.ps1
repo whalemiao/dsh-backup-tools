@@ -35,8 +35,10 @@ if ($Remove) {
 function New-BackupTask {
   param([string]$Name, [string]$Time, [string]$ExtraArgs, [string]$Description, [string]$DayOfWeek, [switch]$AlsoAtLogOn)
 
+  # 不写 -WindowStyle Hidden：隐藏窗口 + 计划任务 + 读凭据，是杀软眼里典型的木马特征
+  #（代价：每天 03:30 会闪一个黑窗口，约 0.2 秒）
   $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument ("-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"{0}`" {1}" -f $script, $ExtraArgs)
+    -Argument ("-NoProfile -ExecutionPolicy Bypass -File `"{0}`" {1}" -f $script, $ExtraArgs)
 
   # 附件备份用「每天触发 + 脚本内按月去重」实现每月一次：
   #   New-ScheduledTaskTrigger 不支持 -Monthly，schtasks 又需要提权，
