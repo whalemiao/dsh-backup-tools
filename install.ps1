@@ -1,7 +1,7 @@
-# dsh-backup-tools 一键安装
+﻿# dsh-backup-tools 一键安装
 #
 # 用法（PowerShell）：
-#   iex ([Text.Encoding]::UTF8.GetString((irm https://raw.githubusercontent.com/sb1145148/dsh-backup-tools/main/install.ps1).Content))
+#   iex ([Text.Encoding]::UTF8.GetString((irm https://raw.githubusercontent.com/whalemiao/dsh-backup-tools/main/install.ps1).Content))
 #
 # 或者下载后带参数跑：
 #   .\install.ps1 -Dir D:\Tools\dsh-backup-tools -Register
@@ -18,7 +18,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Repo = 'sb1145148/dsh-backup-tools'
+$Repo = 'whalemiao/dsh-backup-tools'
 $Branch = 'main'
 
 function Info($m) { Write-Host $m -ForegroundColor Cyan }

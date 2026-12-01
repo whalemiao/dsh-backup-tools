@@ -28,7 +28,7 @@ param(
   [int]$KeepAttach = 12,
   [int]$KeepReleases = 10,
   [string]$LocalDir = 'D:\Backup\dsh-backups',
-  [string]$Repo = 'sb1145148/dsh-backup'
+  [string]$Repo = 'whalemiao/dsh-backup'
 )
 
 $ErrorActionPreference = 'Stop'

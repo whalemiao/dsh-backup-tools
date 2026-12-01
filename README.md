@@ -2,7 +2,7 @@
 
 给 **DeepSeek Harness（DSH）** 在 Windows 上做**带校验的自动备份**。
 
-灵感来自 [dsh-tools](https://github.com/sb1145148/dsh-tools) 的 `dsh-backup`，做成了独立工具，
+灵感来自 [dsh-tools](https://github.com/whalemiao/dsh-tools) 的 `dsh-backup`，做成了独立工具，
 并补上了它没有的一步：**打包后把包解开再体检一遍**。
 
 > 这是开源的工具本体。备份文件本身会传到**你自己指定的私有仓库**（见下面「配置你自己的备份仓库」），不进这个仓库。
@@ -12,13 +12,13 @@
 PowerShell 里跑这一行（会下载到 `%USERPROFILE%\dsh-backup-tools` 并自检）：
 
 ```powershell
-iex ((irm https://raw.githubusercontent.com/sb1145148/dsh-backup-tools/main/install.ps1).TrimStart([char]0xFEFF))
+iex ((irm https://raw.githubusercontent.com/whalemiao/dsh-backup-tools/main/install.ps1).TrimStart([char]0xFEFF))
 ```
 
 **装完自动注册计划任务**：
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/sb1145148/dsh-backup-tools/main/install.ps1).TrimStart([char]0xFEFF))) -Register
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/whalemiao/dsh-backup-tools/main/install.ps1).TrimStart([char]0xFEFF))) -Register
 ```
 
 > **为什么要有 `.TrimStart([char]0xFEFF)`**：PowerShell 5.1 的 `irm` 会把 UTF-8 响应解成带 BOM 的字符串，
@@ -36,7 +36,7 @@ iex ((irm https://raw.githubusercontent.com/sb1145148/dsh-backup-tools/main/inst
 ## 手动安装
 
 ```powershell
-git clone https://github.com/sb1145148/dsh-backup-tools
+git clone https://github.com/whalemiao/dsh-backup-tools
 cd dsh-backup-tools
 .\dsh-backup.ps1 check
 ```
@@ -98,7 +98,7 @@ cd dsh-backup-tools
 
 ## 配置你自己的备份仓库
 
-工具默认把备份传到 `sb1145148/dsh-backup`，**请改成你自己的私有仓库**：
+工具默认把备份传到 `whalemiao/dsh-backup`，**请改成你自己的私有仓库**：
 
 ```powershell
 # 方式一：命令行参数
